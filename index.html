@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi persona favorita</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Pacifico&display=swap');
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .card {
+            background: #161616;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.15);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid #222;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #00f2ff;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            line-height: 1.8;
+            font-weight: 300;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .music-container {
+            margin: 25px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #00f2ff;
+            background: #000;
+        }
+
+        button {
+            background: linear-gradient(45deg, #00f2ff, #0066ff);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 242, 255, 0.5);
+        }
+
+        .hidden { display: none; }
+
+        #celebration {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(0, 242, 255, 0.1);
+            border-radius: 10px;
+            color: #00f2ff;
+            font-weight: 600;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 20px;
+            color: #00f2ff;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Lo siento mucho...</h1>
+        
+        <p class="message">
+            "I'm addicted to you, hooked on your love..." <br><br>
+            A veces cometo errores, pero mi amor por ti es lo más real que tengo. Espero que esta canción y estas palabras te recuerden lo mucho que me importas. ¿Me perdonas?
+        </p>
+
+        <div class="music-container">
+            <iframe 
+                width="100%" 
+                height="80" 
+                src="https://www.youtube.com/embed/nYuVZPV4vTw?controls=1" 
+                title="Avicii - Addicted to You" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <button id="perdonBtn">Click aquí si me perdonas</button>
+        
+        <div id="celebration" class="hidden">
+            💙 ¡Gracias por ser como eres! 💙 <br>
+            Te prometo que lo compensaré.
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('perdonBtn').addEventListener('click', function() {
+            document.getElementById('celebration').classList.remove('hidden');
+            this.style.display = 'none';
+            for(let i = 0; i < 50; i++) { createHeart(); }
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💙';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>

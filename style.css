@@ -1,0 +1,63 @@
+body {
+    background-color: #fff0f3; /* Rosa pastel muy suave */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    max-width: 400px;
+    border: 1px solid #ffb3c1;
+}
+
+h1 {
+    color: #c9184a;
+}
+
+.message {
+    color: #594d5b;
+    line-height: 1.6;
+}
+
+.photo {
+    width: 100%;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+button {
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: #ff758f;
+}
+
+.hidden {
+    display: none;
+}
+
+#celebration {
+    color: #c9184a;
+    font-weight: bold;
+    margin-top: 20px;
+}
